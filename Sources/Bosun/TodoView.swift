@@ -28,9 +28,9 @@ struct TodoPanel: View {
                 TodoAgentView(agent: agent)
             }
         }
-        // The list first: it makes the directory the agent's prompt goes in.
+        // The model follows the file from launch; the agent starts with the
+        // list's first show.
         .onAppear {
-            todos.start()
             agent.start()
         }
     }

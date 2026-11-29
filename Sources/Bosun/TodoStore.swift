@@ -3,9 +3,9 @@ import Foundation
 import Observation
 import os
 
-/// The to-do list's file: read when the tab first shows and whenever
-/// something else writes it, written as you edit it. The agents you ask
-/// edit the same file, so their changes show as they land.
+/// The to-do list's file: read at launch and whenever something else
+/// writes it, written as you edit it. The agents you ask edit the same
+/// file, so their changes show as they land.
 @MainActor
 @Observable
 final class TodoStore {
