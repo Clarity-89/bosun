@@ -214,13 +214,23 @@ struct MainWindowView: View {
         sideTerminalsShown ? model.paneSession?.path : nil
     }
 
+    /// The To-dos segment's title, with what the list still has open.
+    private var openTodosLabel: String {
+        let open = model.todos.document.openCount
+        return open > 0 ? "To-dos (\(open))" : "To-dos"
+    }
+
     /// The sidebar's three lists, and Refresh, which reloads the sessions and GitHub.
     private var tabPicker: some View {
         HStack(spacing: 6) {
             Picker("List", selection: Binding(get: { model.tab }, set: { show($0) })) {
                 Text("Sessions").tag(SidebarTab.sessions)
                 Text("Inbox").tag(SidebarTab.inbox)
-                Text("To-dos").tag(SidebarTab.todos)
+                // A segment draws text only, so the count is in the title;
+                // none at zero, which would read as a badge of noise.
+                Text(verbatim: openTodosLabel)
+                    .monospacedDigit()
+                    .tag(SidebarTab.todos)
             }
             .pickerStyle(.segmented)
             .labelsHidden()

@@ -54,7 +54,8 @@ final class DeckModel {
     let inbox: InboxCenter
     /// Two shells in each session's directory, beside its terminal.
     let sideTerminals = SideTerminals()
-    /// The to-do list's file, read once the To-dos tab first shows.
+    /// The to-do list's file, followed from launch: the tab picker's open
+    /// count is right before the list is first shown.
     let todos: TodoStore
     /// The omp process beside the list, which edits it when asked; Bosun's
     /// own, so it ends with Bosun.
@@ -212,6 +213,7 @@ final class DeckModel {
         guard !started else { return }
         started = true
         attention.paneCovered(tab == .inbox)
+        todos.start()
         do {
             try GhosttyAppController.shared.start()
         } catch {
