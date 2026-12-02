@@ -19,7 +19,7 @@ struct NewSessionSheet: View {
     @State private var editedDirectory: String?
     @State private var command: String
     @State private var sandbox = false
-    @State private var worktree = false
+    @State private var worktree = true
     /// Nil while the branch follows the title.
     @State private var editedBranch: String?
     @State private var newBranch = true
